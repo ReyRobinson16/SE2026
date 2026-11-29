@@ -86,7 +86,7 @@ public class DataStorageAPIImpl implements DataStorageAPI {
 
             if (Files.exists(outputPath)
                     && Files.size(outputPath) > 0) {
-                output = "," + output;
+                output = config.getDelimiter() + output;
             }
 
             Files.writeString(

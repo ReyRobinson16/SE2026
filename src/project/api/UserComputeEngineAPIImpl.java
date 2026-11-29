@@ -53,7 +53,8 @@ public class UserComputeEngineAPIImpl
 
             StorageConfig storageConfig = new StorageConfig(
                     config.getInputSource(),
-                    config.getOutputDestination()
+                    config.getOutputDestination(),
+                    config.getDelimiter()
             );
 
             manager.runFileJob(storageConfig);
