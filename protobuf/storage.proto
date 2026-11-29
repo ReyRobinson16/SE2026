@@ -1,0 +1,31 @@
+
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "project.grpc";
+
+service StorageService {
+    rpc ReadInputData (StorageRequest) returns (InputResponse);
+    rpc WriteData (WriteRequest) returns (StorageResponse);
+    rpc ClearOutput (StorageRequest) returns (StorageResponse);
+}
+
+message StorageRequest {
+    string input_source = 1;
+    string output_destination = 2;
+    string delimiter = 3;
+}
+
+message InputResponse {
+    repeated int32 numbers = 1;
+    bool success = 2;
+}
+
+message WriteRequest {
+    StorageRequest config = 1;
+    string output = 2;
+}
+
+message StorageResponse {
+    string status = 1;
+}
