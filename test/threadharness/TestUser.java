@@ -19,7 +19,9 @@ public class TestUser {
         String inputPath = "test" + File.separatorChar
                 + "testInputFile.test";
 
-        JobConfig job = new JobConfig(inputPath, outputPath);
+        JobConfig job = new JobConfig(
+                inputPath, outputPath, delimiter);
+
         coordinator.startJob(job);
     }
 }

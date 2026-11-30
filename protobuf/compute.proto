@@ -1,0 +1,24 @@
+
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "project.grpc";
+
+service ComputeService {
+    rpc StartJob (JobRequest) returns (JobResponse);
+}
+
+message JobRequest {
+    oneof input {
+        bytes input_file = 1;
+        string numbers = 2;
+    }
+
+    string output_file = 3;
+    string delimiter = 4;
+}
+
+message JobResponse {
+    bool success = 1;
+    string message = 2;
+}

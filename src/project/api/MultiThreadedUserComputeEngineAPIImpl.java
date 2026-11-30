@@ -57,7 +57,8 @@ public class MultiThreadedUserComputeEngineAPIImpl
 
             StorageConfig storageConfig = new StorageConfig(
                     config.getInputSource(),
-                    config.getOutputDestination());
+                    config.getOutputDestination(),
+                    config.getDelimiter());
 
             runParallelJob(manager, storageConfig);
 
